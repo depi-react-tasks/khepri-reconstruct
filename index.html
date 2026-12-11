@@ -1,3 +1,19 @@
+        <p class="panel-label">Generative engine</p>
+        <p class="small">A free image-editing model rebuilds the missing surface. The photograph is uploaded to a public Hugging Face space and the completed image comes back to this browser.</p>
+        <div id="model-run">
+          <button class="btn btn-sm" id="run-model">Complete with AI</button>
+          <p class="hint" id="model-status">Ready.</p>
+        </div>
+        <details id="key-box" style="margin-top:12px">
+          <summary class="hint" style="cursor:pointer">Use a Google AI Studio key instead</summary>
+          <p class="small" style="margin-top:8px">The key stays in this browser and is sent only to Google. Image output on a free key is usually refused for quota.</p>
+          <div class="key-row">
+            <input type="password" id="key-input" placeholder="AIza…" autocomplete="off" spellcheck="false">
+            <button class="btn btn-sm" id="key-save">Save</button>
+          </div>
+          <p class="hint" id="key-note"></p>
+          <button class="linkish" id="key-forget" style="margin-top:8px;font-size:12px">Remove key from this browser</button>
+        </details>
 <!doctype html>
 <html lang="en">
 <head>
@@ -336,8 +352,8 @@
             <span>Copies the closest surviving match from elsewhere in the same photograph. Best for repeated elements.</span>
           </button>
           <button class="eng" data-eng="model">
-            <strong>Model · Gemini</strong>
-            <span>A generative model rebuilds the missing surface. Needs an API key in this browser.</span>
+            <strong>Model · generative</strong>
+            <span>A generative model rebuilds the missing surface. Free, no key: it runs on a public Hugging Face space.</span>
           </button>
         </div>
       </div>
@@ -477,6 +493,7 @@
 
 <script src="assets/js/engine.js"></script>
 <script src="assets/js/model.js"></script>
+<script src="assets/js/free.js"></script>
 <script src="assets/js/app.js"></script>
 </body>
 </html>

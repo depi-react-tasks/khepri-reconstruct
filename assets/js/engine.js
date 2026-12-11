@@ -4,7 +4,7 @@
 
 const Engine = (() => {
 
-  const WORK_MAX = 1200;   // working resolution, longest side
+  const WORK_MAX = 2000;   // working resolution, longest side
 
   function makeCanvas(w, h) {
     const c = document.createElement('canvas');
@@ -793,8 +793,7 @@ const Engine = (() => {
       mirrorFill(data, fg, work, w, h, axis, copyFrom);
     }
 
-    // settle the completed surface into the photograph before blending the edge
-    diffuseFill(od, filled, w, h, 10);
+    // the filled surface stays the intact side's own pixels; only the seam is feathered
     blendSeam(od, data, filled, w, h);
 
     octx.putImageData(outImg, 0, 0);
@@ -918,7 +917,9 @@ const Engine = (() => {
           if (left ? x > ax : x < ax) continue;
           const mx = Math.round(2 * ax - x);
           if (mx < 0 || mx >= w) continue;
-          if (fg[row + mx]) out[row + x] = 1;
+          /* the whole half-plane, so the join is one straight line on the axis
+             instead of a ragged edge that follows the stone's outline */
+          out[row + x] = 1;
         }
       }
       return out;
@@ -1015,7 +1016,7 @@ const Engine = (() => {
         dist[i] = d;
       }
     }
-    const R = Math.max(4, Math.round(Math.min(w, h) * 0.012));
+    const R = 3;                    // seam only: three pixels, never the filled surface
     for (let i = 0; i < n; i++) {
       if (!filled[i]) continue;
       const t = Math.min(1, dist[i] / R);
