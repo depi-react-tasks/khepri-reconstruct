@@ -80,7 +80,10 @@ function initCompare(root) {
     wrap.style.clipPath = `inset(0 ${100 - v}% 0 0)`;
     if (line) line.style.left = v + '%';
   };
-  range.addEventListener('input', apply);
+  range.addEventListener('input', () => { range.dataset.touched = '1'; apply(); });
+  /* Open showing the completed image whole. A split down the middle reads as
+     "the missing part did not come back", which is exactly what happened. */
+  if (!range.dataset.touched) range.value = '100';
   apply();
 
   /* press and hold the picture to see the original for as long as it is held */
@@ -684,6 +687,14 @@ function wireReconstruct() {
     renderModelPanel();
   });
   $('#run-model').addEventListener('click', runModel);
+  const holdBtn = $('#hold-original');
+  if (holdBtn) {
+    const wrap = $('#rec-before').parentElement;
+    const show = () => { wrap.style.clipPath = 'inset(0 0 0 0)'; };
+    const hide = () => { wrap.style.clipPath = 'inset(0 100% 0 0)'; };
+    ['pointerdown'].forEach(ev => holdBtn.addEventListener(ev, e => { e.preventDefault(); show(); }));
+    ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => holdBtn.addEventListener(ev, hide));
+  }
   $('#print-report').addEventListener('click', openReport);
   $('#report-close').addEventListener('click', () => { $('#report-modal').hidden = true; });
   $('#report-print').addEventListener('click', () => window.print());
