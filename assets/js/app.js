@@ -769,7 +769,8 @@ async function runModel() {
     } else {
       res = await FreeEngine.complete({
         dataUrl: S.canvas.toDataURL('image/jpeg', 0.95),
-        onStage: setStage
+        onStage: setStage,
+        kind: ($('#surface-kind') || {}).value || 'sculpture'
       });
     }
     S.modelResult = res.dataUrl;

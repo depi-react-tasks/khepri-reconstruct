@@ -47,6 +47,19 @@ const FreeEngine = (() => {
     'Keep the same background and camera angle. Return one photorealistic image. No text, no labels, no borders.'
   ].join(' ');
 
+  /* A flat carved slab is the case the general prompt fails: the model reads
+     "same material" as plain stone and fills the break with a blank block. So
+     the relief wording names the carving that has to be continued. */
+  const PROMPT_RELIEF = [
+    'This is a photograph of a broken carved stone relief: a flat slab with figures and hieroglyphs cut into its face.',
+    'Complete the broken and missing part of the slab so the block is whole again.',
+    'Continue the carving across the new surface: carry on the registers, the figures, the staffs and the columns of hieroglyphs',
+    'that run into the break, at the same sunk relief depth, the same chisel marks, the same limestone colour and grain,',
+    'under the same raking light. The carved detail must not stop at the break.',
+    'Do not alter, smooth, clean or restyle any surviving carving, and do not invent a new scene.',
+    'Keep the same background and camera angle. Return one photorealistic image. No text, no labels, no borders.'
+  ].join(' ');
+
   let warm = false;
 
   /* Nudge every space awake while the restorer is still on an earlier screen,
@@ -122,7 +135,8 @@ const FreeEngine = (() => {
   }
 
   /* onStage(text) is called with a plain-language progress line. */
-  async function complete({ dataUrl, onStage }) {
+  async function complete({ dataUrl, onStage, kind }) {
+    const prompt = kind === 'relief' ? PROMPT_RELIEF : PROMPT;
     const blob = await (await fetch(dataUrl)).blob();
     const seed = 7 + Math.floor(Math.random() * 90);
     const tried = [];
@@ -133,7 +147,7 @@ const FreeEngine = (() => {
         if (onStage) onStage(`Uploading the photograph to ${space.name}…`);
         const path = await upload(space, blob);
         if (onStage) onStage(`Queued on ${space.name}. Generating the missing surface…`);
-        const url = await call(space, path, PROMPT, seed);
+        const url = await call(space, path, prompt, seed);
         if (onStage) onStage('Downloading the completed image…');
         const out = await toDataUrl(url);
         return { dataUrl: out, model: space.name, seed, secs: (performance.now() - t0) / 1000, tried };

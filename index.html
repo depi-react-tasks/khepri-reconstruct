@@ -1,6 +1,11 @@
         <p class="panel-label">Generative engine</p>
         <p class="small">A free image-editing model rebuilds the missing surface. The photograph is uploaded to a public Hugging Face space and the completed image comes back to this browser.</p>
         <div id="model-run">
+          <label class="hint" for="surface-kind" style="display:block;margin-bottom:6px">Surface</label>
+          <select id="surface-kind" class="hint" style="width:100%;margin-bottom:10px;background:transparent;border:1px solid var(--line,#3a3a3a);color:inherit;padding:6px">
+            <option value="sculpture">Sculpture in the round</option>
+            <option value="relief">Carved relief</option>
+          </select>
           <button class="btn btn-sm" id="run-model">Complete with AI</button>
           <p class="hint" id="model-status">Ready.</p>
         </div>
