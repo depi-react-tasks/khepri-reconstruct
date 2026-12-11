@@ -8,11 +8,35 @@
    engine tries several spaces in turn and reports which one answered. */
 
 const FreeEngine = (() => {
+  /* Each space exposes its own function name and argument order, so every
+     entry carries the shape its /gradio_api/info advertises. */
+  const kontext = (path, prompt, seed) => [
+    { path, meta: { _type: 'gradio.FileData' } }, prompt, seed, false, 28, 2.5
+  ];
   const SPACES = [
-    { base: 'https://black-forest-labs-flux-1-kontext-dev.hf.space', name: 'FLUX.1 Kontext - Black Forest Labs' },
-    { base: 'https://kontext-community-flux-1-kontext-portrait.hf.space', name: 'FLUX.1 Kontext - portrait' },
-    { base: 'https://kontext-community-flux-1-kontext-multi-image.hf.space', name: 'FLUX.1 Kontext - multi' },
-    { base: 'https://nymbo-flux-1-kontext-dev.hf.space', name: 'FLUX.1 Kontext - dev' }
+    {
+      base: 'https://black-forest-labs-flux-1-kontext-dev.hf.space',
+      name: 'FLUX.1 Kontext - Black Forest Labs',
+      fn: 'infer', args: kontext
+    },
+    {
+      base: 'https://alekseycalvin-fast-kontext-flux-loras-bysilveragepoets.hf.space',
+      name: 'FLUX.1 Kontext - turbo',
+      fn: 'infer_with_lora_wrapper',
+      args: (path, prompt, seed) => [
+        { path, meta: { _type: 'gradio.FileData' } }, prompt, seed, false, 28, 2.5, 0.6, 1024
+      ]
+    },
+    {
+      base: 'https://kontext-community-flux-1-kontext-portrait.hf.space',
+      name: 'FLUX.1 Kontext - portrait',
+      fn: 'infer', args: kontext
+    },
+    {
+      base: 'https://kontext-community-flux-1-kontext-multi-image.hf.space',
+      name: 'FLUX.1 Kontext - multi',
+      fn: 'infer', args: kontext
+    }
   ];
 
   const PROMPT = [
@@ -57,17 +81,8 @@ const FreeEngine = (() => {
   }
 
   async function call(space, path, prompt, seed) {
-    const body = {
-      data: [
-        { path, meta: { _type: 'gradio.FileData' } },
-        prompt,
-        seed,
-        false,      // randomize_seed
-        2.5,        // guidance
-        28          // steps
-      ]
-    };
-    const res = await timed(space.base + '/gradio_api/call/infer', {
+    const body = { data: (space.args || kontext)(path, prompt, seed) };
+    const res = await timed(space.base + '/gradio_api/call/' + (space.fn || 'infer'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(body)
@@ -80,7 +95,7 @@ const FreeEngine = (() => {
     const timer = setTimeout(() => ctrl.abort(), 120000);
     let text = '';
     try {
-      const stream = await fetch(`${space.base}/gradio_api/call/infer/${j.event_id}`, { signal: ctrl.signal });
+      const stream = await fetch(`${space.base}/gradio_api/call/${space.fn || 'infer'}/${j.event_id}`, { signal: ctrl.signal });
       text = await stream.text();
     } finally {
       clearTimeout(timer);
