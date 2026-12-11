@@ -13,7 +13,15 @@ const FreeEngine = (() => {
   const kontext = (path, prompt, seed) => [
     { path, meta: { _type: 'gradio.FileData' } }, prompt, seed, false, 28, 2.5
   ];
+  const qwen = (path, prompt, seed) => [
+    { path, meta: { _type: 'gradio.FileData' } }, prompt, seed, false, 4.0, 30, false
+  ];
   const SPACES = [
+    {
+      base: 'https://qwen-qwen-image-edit.hf.space',
+      name: 'Qwen Image Edit',
+      fn: 'infer', args: qwen
+    },
     {
       base: 'https://black-forest-labs-flux-1-kontext-dev.hf.space',
       name: 'FLUX.1 Kontext - Black Forest Labs',
@@ -60,6 +68,13 @@ const FreeEngine = (() => {
     'Keep the same background and camera angle. Return one photorealistic image. No text, no labels, no borders.'
   ].join(' ');
 
+  const TOKEN = 'khepri.hf.token';
+  const getToken = () => { try { return localStorage.getItem(TOKEN) || ''; } catch (e) { return ''; } };
+  const setToken = (t) => { try { localStorage.setItem(TOKEN, (t || '').trim()); } catch (e) {} };
+  const clearToken = () => { try { localStorage.removeItem(TOKEN); } catch (e) {} };
+  const hasToken = () => getToken().length > 10;
+  const authHeaders = () => (hasToken() ? { Authorization: 'Bearer ' + getToken() } : {});
+
   let warm = false;
 
   /* Nudge every space awake while the restorer is still on an earlier screen,
@@ -68,7 +83,7 @@ const FreeEngine = (() => {
     if (warm) return;
     warm = true;
     SPACES.forEach(s => {
-      fetch(s.base + '/gradio_api/info', { cache: 'no-store' }).catch(() => {});
+      fetch(s.base + '/gradio_api/info', { cache: 'no-store', headers: authHeaders() }).catch(() => {});
     });
   }
 
@@ -86,7 +101,7 @@ const FreeEngine = (() => {
   async function upload(space, blob) {
     const fd = new FormData();
     fd.append('files', blob, 'artifact.jpg');
-    const res = await timed(space.base + '/gradio_api/upload', { method: 'POST', body: fd }, 25000);
+    const res = await timed(space.base + '/gradio_api/upload', { method: 'POST', body: fd, headers: authHeaders() }, 25000);
     if (!res.ok) throw new Error(`upload ${res.status}`);
     const paths = await res.json();
     if (!Array.isArray(paths) || !paths.length) throw new Error('upload returned no path');
@@ -97,7 +112,7 @@ const FreeEngine = (() => {
     const body = { data: (space.args || kontext)(path, prompt, seed) };
     const res = await timed(space.base + '/gradio_api/call/' + (space.fn || 'infer'), {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: Object.assign({ 'Content-Type': 'application/json' }, authHeaders()),
       body: JSON.stringify(body)
     }, 20000);
     if (!res.ok) throw new Error(`queue ${res.status}`);
@@ -108,7 +123,7 @@ const FreeEngine = (() => {
     const timer = setTimeout(() => ctrl.abort(), 120000);
     let text = '';
     try {
-      const stream = await fetch(`${space.base}/gradio_api/call/${space.fn || 'infer'}/${j.event_id}`, { signal: ctrl.signal });
+      const stream = await fetch(`${space.base}/gradio_api/call/${space.fn || 'infer'}/${j.event_id}`, { signal: ctrl.signal, headers: authHeaders() });
       text = await stream.text();
     } finally {
       clearTimeout(timer);
@@ -161,5 +176,5 @@ const FreeEngine = (() => {
     throw err;
   }
 
-  return { complete, prewarm, SPACES };
+  return { complete, prewarm, SPACES, getToken, setToken, clearToken, hasToken };
 })();

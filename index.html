@@ -9,6 +9,16 @@
           <button class="btn btn-sm" id="run-model">Complete with AI</button>
           <p class="hint" id="model-status">Ready.</p>
         </div>
+        <details id="hf-box" style="margin-top:12px">
+          <summary class="hint" style="cursor:pointer">Add a free Hugging Face token (lifts the free limit)</summary>
+          <p class="small" style="margin-top:8px">The free spaces refuse after a few images from one address. A free Hugging Face account token raises that limit. It is kept in this browser only and sent only to Hugging Face.</p>
+          <div class="key-row">
+            <input type="password" id="hf-input" placeholder="hf_…" autocomplete="off" spellcheck="false">
+            <button class="btn btn-sm" id="hf-save">Save</button>
+          </div>
+          <p class="hint" id="hf-note"></p>
+          <button class="linkish" id="hf-forget" style="margin-top:8px;font-size:12px">Remove token from this browser</button>
+        </details>
         <details id="key-box" style="margin-top:12px">
           <summary class="hint" style="cursor:pointer">Use a Google AI Studio key instead</summary>
           <p class="small" style="margin-top:8px">The key stays in this browser and is sent only to Google. Image output on a free key is usually refused for quota.</p>

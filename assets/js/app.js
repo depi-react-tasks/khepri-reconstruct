@@ -687,6 +687,19 @@ function wireReconstruct() {
     renderModelPanel();
   });
   $('#run-model').addEventListener('click', runModel);
+  const hfSave = $('#hf-save');
+  if (hfSave) hfSave.addEventListener('click', () => {
+    const v = $('#hf-input').value.trim();
+    if (v.length < 10) { $('#hf-note').textContent = 'That does not look like a token.'; return; }
+    FreeEngine.setToken(v);
+    $('#hf-input').value = '';
+    $('#hf-note').textContent = 'Token saved in this browser.';
+  });
+  const hfForget = $('#hf-forget');
+  if (hfForget) hfForget.addEventListener('click', () => {
+    FreeEngine.clearToken();
+    $('#hf-note').textContent = 'Token removed.';
+  });
   const holdBtn = $('#hold-original');
   if (holdBtn) {
     const wrap = $('#rec-before').parentElement;
