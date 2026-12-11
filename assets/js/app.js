@@ -770,7 +770,7 @@ async function runModel() {
       res = await FreeEngine.complete({
         dataUrl: S.canvas.toDataURL('image/jpeg', 0.95),
         onStage: setStage,
-        kind: ($('#surface-kind') || {}).value || 'sculpture'
+        kind: window.__khepriKind || ($('#surface-kind') || {}).value || 'sculpture'
       });
     }
     S.modelResult = res.dataUrl;
