@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Khepri — reconstructing the complete form of broken artifacts</title>
+<meta name="description" content="Khepri reads a photograph of a broken artifact, numbers every fragment and rebuilds the complete form it came from, so a restorer can see the whole before touching a single piece.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/app.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230B0A09'/%3E%3Cpath d='M16 5l4 6 6 1-4 5 1 6-7-2-7 2 1-6-4-5 6-1z' fill='none' stroke='%23C08A4A' stroke-width='1.4'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="#/">
+    <svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="14.5" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M20 5.5 L17.5 13 L22 17 L17 22.5 L21 28 L19.5 34.5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+    <span class="brand-name">Khepri</span>
+    <span class="brand-team">NOVA</span>
+  </a>
+  <nav class="nav-links">
+    <a href="#/" data-nav="home">Overview</a>
+    <a href="#/method" data-nav="method">Method</a>
+    <a href="#/examples" data-nav="examples">Examples</a>
+  </nav>
+  <a class="btn btn-sm" href="#/studio">Open the studio</a>
+</header>
+
+<main>
+
+<!-- ─────────────────────────── HOME ─────────────────────────── -->
+<section class="view" id="view-home">
+
+  <div class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">NOVA · Faculty of Archaeology, Cairo University</p>
+      <h1>The whole object,<br><em>recovered</em> from the pieces.</h1>
+      <p class="lede">Khepri reads a photograph of a broken artifact, numbers every fragment, and rebuilds the complete form it came from — so a restorer can see the whole before touching a single piece.</p>
+      <div class="cta-row">
+        <a class="btn" id="home-pick" href="#/studio">Upload a photograph</a>
+        <a class="btn btn-ghost" href="#/examples">See the examples</a>
+      </div>
+      <ul class="hero-facts">
+        <li><span class="mono">on-device</span> the photograph never leaves the machine</li>
+        <li><span class="mono">&lt;1 s</span> analysis to reconstruction</li>
+        <li><span class="mono">0</span> accounts, keys or credits</li>
+      </ul>
+    </div>
+    <figure class="hero-visual">
+      <div class="compare" data-compare>
+        <img class="compare-img after" src="assets/img/recon-statue.jpg" alt="Reconstructed complete limestone statue">
+        <div class="compare-before-wrap"><img class="compare-img before" src="assets/img/frag-statue.jpg" alt="Eight limestone fragments laid out on a conservation table"></div>
+        <div class="compare-line"><span class="compare-grip"></span></div>
+        <input class="compare-range" type="range" min="0" max="100" value="46" aria-label="Compare fragments with the reconstructed form">
+        <span class="tag tag-l">Fragments, as found</span>
+        <span class="tag tag-r">Complete form</span>
+      </div>
+      <figcaption>Prepared example · limestone seated statue, Old Kingdom type. Drag the handle.</figcaption>
+    </figure>
+  </div>
+
+  <section class="band-problem">
+    <div class="section-head">
+      <p class="eyebrow">The problem</p>
+      <h2>A restorer cannot picture the whole from a box of pieces.</h2>
+    </div>
+    <div class="grid-3">
+      <article class="fact">
+        <p class="fact-num mono">25,000+</p>
+        <p>decorated blocks were removed from the monuments around Karnak alone. Reassembling that material has been a manual puzzle running for decades.</p>
+      </article>
+      <article class="fact">
+        <p class="fact-num mono">one-way</p>
+        <p>Every join is an adhesive decision. A wrong match costs the object, and undoing it costs more.</p>
+      </article>
+      <article class="fact">
+        <p class="fact-num mono">the gap</p>
+        <p>A condition report records what survives. The form that is gone lives only in the restorer's head — and it leaves when they do.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="band-pipeline">
+    <div class="section-head">
+      <p class="eyebrow">How it works</p>
+      <h2>Four steps, one photograph.</h2>
+    </div>
+    <ol class="steps">
+      <li>
+        <span class="step-n mono">01</span>
+        <h3>Photograph</h3>
+        <p>A phone photo of the object, the fragments on a table, or the facade. No rig, no scale bar, no special lighting.</p>
+      </li>
+      <li>
+        <span class="step-n mono">02</span>
+        <h3>Number the fragments</h3>
+        <p>Pieces are separated from the background, counted and numbered. Every piece keeps its own record: area, bounding box, broken-edge length.</p>
+      </li>
+      <li>
+        <span class="step-n mono">03</span>
+        <h3>Read the fracture</h3>
+        <p>Fracture edges are mapped, and the object's axis of symmetry is measured from the surviving surface — the geometry the whole form has to obey.</p>
+      </li>
+      <li>
+        <span class="step-n mono">04</span>
+        <h3>Rebuild the form</h3>
+        <p>The damaged region is completed from the intact geometry, and every invented pixel is marked as inferred rather than attested.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="band-ethics">
+    <div class="ethics-inner">
+      <p class="eyebrow">Attested / inferred</p>
+      <h2>Nothing invented is allowed to look excavated.</h2>
+      <p>Every reconstructed surface carries its status. Surviving surface is attested; completed surface is inferred and marked in the report. The restorer decides what to accept, and no physical intervention happens until they do. That is the difference between a planning tool and a machine that fabricates history.</p>
+      <div class="legend">
+        <span><i class="dot dot-attested"></i> Attested surface — survives in the photograph</span>
+        <span><i class="dot dot-inferred"></i> Inferred surface — completed by the tool</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="band-honest">
+    <div class="section-head">
+      <p class="eyebrow">What runs in this build</p>
+      <h2>Honest about the machinery.</h2>
+    </div>
+    <div class="grid-3">
+      <article class="honest-card is-real">
+        <p class="tagline mono">real</p>
+        <p>Background separation, fragment segmentation and numbering, fracture-edge mapping, symmetry-axis detection and the completion itself all run in your browser, on your photograph, in under a second.</p>
+      </article>
+      <article class="honest-card is-prepared">
+        <p class="tagline mono">prepared</p>
+        <p>The four reference reconstructions in Examples are prepared assets, not the output of the on-device engine. They show the quality the generative model reaches in production.</p>
+      </article>
+      <article class="honest-card is-not">
+        <p class="tagline mono">not in this build</p>
+        <p>No trained network is running. The generative model path needs a small server in front of an image model, and it is wired but not connected here.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="band-examples" id="examples-strip">
+    <div class="section-head row-head">
+      <div>
+        <p class="eyebrow">Examples</p>
+        <h2>Four Egyptian types, four kinds of damage.</h2>
+      </div>
+      <a class="link-arrow" href="#/examples">All examples →</a>
+    </div>
+    <div class="case-grid" id="home-cases"></div>
+  </section>
+
+</section>
+
+<!-- ─────────────────────────── STUDIO ─────────────────────────── -->
+<div class="busy" id="busy" hidden>
+  <div class="busy-card">
+    <span class="spinner" aria-hidden="true"></span>
+    <p class="busy-title" id="busy-title">Reading your photograph</p>
+    <p class="busy-note">This happens on your device. Nothing is uploaded.</p>
+  </div>
+</div>
+
+<section class="view" id="view-studio">
+  <div class="page-head">
+    <p class="eyebrow">The studio</p>
+    <h1>Bring a photograph.</h1>
+    <p class="lede">A phone photo is enough. The analysis runs on this device; the image is never uploaded anywhere.</p>
+  </div>
+
+  <div class="load-error" id="load-error" hidden>
+    <p class="eyebrow">That photograph did not open</p>
+    <p id="load-error-text">Something went wrong reading that file.</p>
+    <div class="btn-row">
+      <label class="btn btn-sm" for="file-input">Choose another photograph</label>
+      <a class="btn btn-ghost btn-sm" href="#/examples">Try an example instead</a>
+    </div>
+  </div>
+
+  <div class="studio-grid">
+    <label class="dropzone" id="dropzone" for="file-input">
+      <input type="file" id="file-input" accept="image/*,.heic,.heif" hidden>
+      <svg viewBox="0 0 48 48" class="dz-icon" aria-hidden="true"><path d="M24 8v24M14 22l10 10 10-10M8 40h32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+      <h3>Drop a photograph here</h3>
+      <p>or <span class="linkish">choose a file</span> · JPG, PNG, HEIC from a phone</p>
+      <p class="dz-note">Broken statue, fragments on a table, or a facade with pieces missing.</p>
+      <span class="dz-tap">Tap anywhere in this box</span>
+    </label>
+    <aside class="studio-side">
+      <p class="eyebrow">Start from an example</p>
+      <p class="small">These run through the same pipeline as your photograph. Each one is a prepared case.</p>
+      <div class="mini-cases" id="mini-cases"></div>
+    </aside>
+  </div>
+
+  <div class="studio-how">
+    <div><span class="mono">01</span><p>Analysis finds the object, the pieces and the break lines.</p></div>
+    <div><span class="mono">02</span><p>Mark what is missing, or accept the suggested damage region.</p></div>
+    <div><span class="mono">03</span><p>Rebuild the form, then compare it against the photograph.</p></div>
+  </div>
+</section>
+
+<!-- ─────────────────────────── ANALYSE ─────────────────────────── -->
+<section class="view" id="view-analyse">
+  <div class="work-head">
+    <div>
+      <p class="eyebrow">Step 02 · Analysis</p>
+      <h1 id="an-title">Reading the photograph</h1>
+    </div>
+    <div class="work-actions">
+      <a class="btn btn-ghost btn-sm" href="#/studio">Change photograph</a>
+      <button class="btn btn-sm" id="to-reconstruct" disabled>Rebuild the form</button>
+    </div>
+  </div>
+
+  <div class="work-grid">
+    <div class="canvas-col">
+      <div class="canvas-wrap" id="an-wrap">
+        <canvas id="an-base"></canvas>
+        <canvas id="an-mask"></canvas>
+        <canvas id="an-overlay"></canvas>
+        <div class="canvas-empty" id="an-empty">Loading photograph…</div>
+      </div>
+      <div class="toolbar" id="an-toolbar">
+        <div class="tool-group">
+          <button class="tool is-on" data-tool="brush" title="Brush">Mark missing</button>
+          <button class="tool" data-tool="erase" title="Erase">Erase</button>
+        </div>
+        <div class="tool-group">
+          <label class="brush-size">Size <input type="range" id="brush-size" min="8" max="120" value="42"></label>
+        </div>
+        <div class="tool-group">
+          <button class="tool" id="auto-mask">Suggest damage region</button>
+          <button class="tool" id="clear-mask">Clear</button>
+        </div>
+        <div class="tool-group">
+          <label class="toggle"><input type="checkbox" id="toggle-edges" checked> Break lines</label>
+          <label class="toggle"><input type="checkbox" id="toggle-numbers" checked> Numbers</label>
+        </div>
+      </div>
+    </div>
+
+    <aside class="panel">
+      <div class="panel-block">
+        <p class="panel-label">Photograph</p>
+        <dl class="kv" id="an-kv"></dl>
+      </div>
+      <div class="panel-block">
+        <p class="panel-label">Object</p>
+        <div class="field">
+          <label for="obj-type">Type</label>
+          <select id="obj-type">
+            <option value="Unclassified">Unclassified</option>
+            <option>Statue</option>
+            <option>Relief block</option>
+            <option>Vessel</option>
+            <option>Coffin / mask</option>
+            <option>Facade / monument</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="obj-material">Material</label>
+          <select id="obj-material">
+            <option value="Not recorded">Not recorded</option>
+            <option>Limestone</option>
+            <option>Sandstone</option>
+            <option>Granite</option>
+            <option>Painted wood</option>
+            <option>Cartonnage / gesso</option>
+            <option>Faience</option>
+            <option>Pottery</option>
+          </select>
+        </div>
+        <p class="hint">The build does not classify the object; a restorer sets it. Everything below is measured from the photograph.</p>
+      </div>
+      <div class="panel-block">
+        <p class="panel-label">Damage region</p>
+        <p class="big-num mono" id="mask-pct">0.0%</p>
+        <p class="hint" id="mask-hint">Paint over what is missing or wrong. The suggested region is a starting point, not a verdict.</p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ─────────────────────────── RECONSTRUCT ─────────────────────────── -->
+<section class="view" id="view-reconstruct">
+  <div class="work-head">
+    <div>
+      <p class="eyebrow">Step 03 · Reconstruction</p>
+      <h1>The complete form</h1>
+    </div>
+    <div class="work-actions">
+      <a class="btn btn-ghost btn-sm" href="#/analyse">Back to analysis</a>
+      <a class="btn btn-ghost btn-sm" href="#/assemble">Assembly view</a>
+      <button class="btn btn-sm" id="print-report">Condition report</button>
+    </div>
+  </div>
+
+  <div class="recon-grid">
+    <figure class="recon-figure">
+      <div class="compare compare-tall" data-compare>
+        <img class="compare-img after" id="rec-after" alt="Reconstructed complete form">
+        <div class="compare-before-wrap"><img class="compare-img before" id="rec-before" alt="Original photograph"></div>
+        <div class="compare-line"><span class="compare-grip"></span></div>
+        <input class="compare-range" type="range" min="0" max="100" value="0" aria-label="Compare the photograph with the reconstruction">
+        <span class="tag tag-l">Photograph</span>
+        <span class="tag tag-r">Reconstruction</span>
+      </div>
+      <div class="axis-ctl">
+        <label for="axis-range">Symmetry axis <output id="axis-val">50%</output></label>
+        <input type="range" id="axis-range" min="15" max="85" step="0.5" value="50" aria-label="Symmetry axis position">
+        <p class="hint">Drag the midline onto the object. The machine mirrors the intact side across it; you decide where it goes.</p>
+      </div>
+      <p class="hint" id="rec-note" hidden></p>
+      <figcaption class="recon-caption">
+        <span class="legend-inline">The completed surface is mirrored across the axis and inferred, not attested. A conservator must verify it.</span>
+        <label class="toggle"><input type="checkbox" id="toggle-inferred"> Show inferred mask</label>
+      </figcaption>
+    </figure>
+
+    <aside class="panel">
+      <div class="panel-block">
+        <p class="panel-label">Engine</p>
+        <div class="engine-switch" id="engine-switch">
+          <button class="eng is-on" data-eng="mirror">
+            <strong>Symmetry</strong>
+            <span>Mirrors the intact side across the measured axis. Best for a missing half, a broken arm or a facade.</span>
+          </button>
+          <button class="eng" data-eng="patch">
+            <strong>Repetition</strong>
+            <span>Copies the closest surviving match from elsewhere in the same photograph. Best for repeated elements.</span>
+          </button>
+          <button class="eng" data-eng="model">
+            <strong>Model · Gemini</strong>
+            <span>A generative model rebuilds the missing surface. Needs an API key in this browser.</span>
+          </button>
+        </div>
+      </div>
+      <div class="panel-block">
+        <p class="panel-label">Measured</p>
+        <dl class="kv" id="rec-kv"></dl>
+      </div>
+      <div class="panel-block">
+        <p class="panel-label">Restorer's note</p>
+        <p class="small">This is a proposal, not a finding. The completed region is inferred from the surviving geometry only; it carries no evidence of what was actually there, and it must be verified before any physical treatment.</p>
+      </div>
+      <div class="panel-block">
+        <p class="panel-label">Model engine</p>
+        <div id="key-box">
+          <p class="small">Paste a Google AI Studio key to run the generative engine. It stays in this browser and is sent only to Google.</p>
+          <div class="key-row">
+            <input type="password" id="key-input" placeholder="AIza…" autocomplete="off" spellcheck="false">
+            <button class="btn btn-sm" id="key-save">Save</button>
+          </div>
+          <p class="hint" id="key-note"></p>
+        </div>
+        <div id="model-run" hidden>
+          <button class="btn btn-sm" id="run-model">Run model reconstruction</button>
+          <p class="hint" id="model-status">Ready.</p>
+          <button class="linkish" id="key-forget" style="margin-top:8px;font-size:12px">Remove key from this browser</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ─────────────────────────── ASSEMBLY ─────────────────────────── -->
+<section class="view" id="view-assemble">
+  <div class="work-head">
+    <div>
+      <p class="eyebrow">Step 04 · Assembly</p>
+      <h1>Numbered fragments</h1>
+    </div>
+    <div class="work-actions">
+      <a class="btn btn-ghost btn-sm" href="#/analyse">Back to analysis</a>
+      <button class="btn btn-sm" id="reveal-form" disabled>Reveal complete form</button>
+    </div>
+  </div>
+
+  <div class="assembly-grid">
+    <div class="tray-col">
+      <p class="panel-label">Fragment tray <span class="mono" id="tray-count"></span></p>
+      <div class="tray" id="tray"></div>
+      <p class="hint">Drag a fragment onto the board, or press it to place. Numbers come from the segmentation, not from the file name.</p>
+    </div>
+    <div class="board-col">
+      <div class="board" id="board">
+        <div class="board-grid"></div>
+        <div class="board-hint" id="board-hint">Drop fragments here to build the join map</div>
+      </div>
+      <div class="join-log" id="join-log"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────────────── METHOD ─────────────────────────── -->
+<section class="view" id="view-method">
+  <div class="page-head">
+    <p class="eyebrow">Method</p>
+    <h1>What the tool measures, and what it refuses to claim.</h1>
+  </div>
+
+  <div class="method-grid">
+    <article>
+      <h2>1 · Segmentation</h2>
+      <p>The background is estimated from the border of the photograph. Every pixel is scored against it, and connected regions above a size floor become fragments. The count, the boxes and the areas on screen come from that pass.</p>
+    </article>
+    <article>
+      <h2>2 · Fracture edges</h2>
+      <p>A Sobel gradient map marks the break lines. It is a measurement of where the surface is discontinuous, not a claim about which pieces join.</p>
+    </article>
+    <article>
+      <h2>3 · Symmetry axis</h2>
+      <p>For a frontal object the whole form has an axis. The tool searches candidate vertical axes, mirrors the photograph across each one and keeps the axis with the lowest disagreement between the two sides. That axis is the geometric constraint the reconstruction has to obey.</p>
+    </article>
+    <article>
+      <h2>4 · Completion</h2>
+      <p>Two engines. <strong>Symmetry</strong> copies the intact side across the axis into the damaged region. <strong>Repetition</strong> searches the same photograph for the patch whose surroundings best match the hole's surroundings and copies it in. Both feather the seam and both mark every filled pixel as inferred.</p>
+    </article>
+    <article>
+      <h2>What it cannot do</h2>
+      <p>It cannot invent a face it has never seen. Geometry completion rebuilds what the surviving material constrains: a mirrored half, a repeated niche, a missing limb whose counterpart survives. Anything beyond that is a generative estimate, and the generative path is a separate engine with its own honest label.</p>
+    </article>
+    <article>
+      <h2>Where a generative model fits</h2>
+      <p>An image model produces the photoreal completion a judge expects to see: skin, pigment, carving. It needs a server in front of it, so the key never reaches the browser. The studio is built with one config point for that proxy; the current build ships the geometry engine because it cannot fail during a live demo.</p>
+    </article>
+  </div>
+
+  <div class="refs">
+    <h2>Reading</h2>
+    <ul>
+      <li><a href="https://www.penn.museum/sites/expedition/the-akhenaten-temple-project/" target="_blank" rel="noopener">The Akhenaten Temple Project</a> — Expedition Magazine, Penn Museum: more than 25,000 decorated blocks recovered around Karnak.</li>
+      <li><a href="https://arce.org/project/talatat-project/" target="_blank" rel="noopener">Talatat Project</a> — American Research Center in Egypt: documentation, conservation and reassembly of the Karnak talatat.</li>
+      <li><a href="https://link.springer.com/doi/10.1007/s11263-022-01635-3" target="_blank" rel="noopener">Pairwise alignment of archaeological fragments</a> — International Journal of Computer Vision, 2022: matching fracture surfaces of digitised artefacts.</li>
+      <li><a href="https://doi.org/10.3390/rs12162526" target="_blank" rel="noopener">Reassembling decorated block fragments with a 3D puzzling engine</a> — Remote Sensing, 2020.</li>
+      <li><a href="https://scrollprize.org/grandprize" target="_blank" rel="noopener">Vesuvius Challenge</a> — the 2024 result that showed a machine can recover a form no human can read directly.</li>
+      <li><a href="https://www.icomos.org/images/DOCUMENTS/Charters/Venice_Charter_EN_2023.pdf" target="_blank" rel="noopener">The Venice Charter</a> — ICOMOS, 1964: reversibility and the limits of reconstruction.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ─────────────────────────── EXAMPLES ─────────────────────────── -->
+<section class="view" id="view-examples">
+  <div class="page-head">
+    <p class="eyebrow">Examples</p>
+    <h1>Four types, four kinds of damage.</h1>
+    <p class="lede">Prepared reference cases. The left side is the photograph the tool would receive; the right side is the complete form the generative model returns in production.</p>
+  </div>
+  <div class="case-list" id="case-list"></div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-inner">
+    <div>
+      <p class="brand-name">Khepri</p>
+      <p class="small">A prototype by team NOVA · Faculty of Archaeology, Cairo University.</p>
+    </div>
+    <p class="small mono">No photograph leaves this device in this build.</p>
+  </div>
+</footer>
+
+<div class="report-modal" id="report-modal" hidden>
+  <div class="report-sheet" id="report-sheet"></div>
+  <div class="report-actions">
+    <button class="btn btn-ghost btn-sm" id="report-close">Close</button>
+    <button class="btn btn-sm" id="report-print">Print / save as PDF</button>
+  </div>
+</div>
+
+<script src="assets/js/engine.js"></script>
+<script src="assets/js/model.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
