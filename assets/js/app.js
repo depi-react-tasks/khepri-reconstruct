@@ -332,7 +332,7 @@ function enterAnalyse() {
   if (!S.autoRouted && S.maskPct > 0) {
     S.autoRouted = true;
     const hint = $('#mask-hint');
-    if (hint) hint.textContent = 'Rebuilding the complete form…';
+    if (hint) hint.textContent = 'Rebuilding the complete form...';
     setTimeout(() => {
       if (location.hash.indexOf('analyse') > -1) { location.hash = '#/reconstruct'; window.scrollTo({ top: 0 }); }
     }, 900);
@@ -775,16 +775,16 @@ async function runModel() {
   S.modelBusy = true;
   if (btn) btn.disabled = true;
   const t0 = performance.now();
-  let stage = 'Starting…';
+  let stage = 'Starting...';
   const setStage = (t) => { stage = t; if (status) status.textContent = t; };
   const tick = setInterval(() => {
     if (status) status.textContent = `${stage} ${((performance.now() - t0) / 1000).toFixed(0)} s`;
   }, 1000);
-  setStage('Uploading the photograph to the model…');
+  setStage('Uploading the photograph to the model...');
   try {
     let res;
     if (ModelEngine.hasKey()) {
-      setStage('Sending the photograph to Gemini…');
+      setStage('Sending the photograph to Gemini...');
       res = await ModelEngine.reconstruct({
         photoDataUrl: S.canvas.toDataURL('image/jpeg', 0.9),
         maskDataUrl: annotatedMask()

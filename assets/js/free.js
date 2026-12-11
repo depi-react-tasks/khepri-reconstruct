@@ -159,11 +159,11 @@ const FreeEngine = (() => {
     for (const space of SPACES) {
       const t0 = performance.now();
       try {
-        if (onStage) onStage(`Uploading the photograph to ${space.name}…`);
+        if (onStage) onStage(`Uploading the photograph to ${space.name}...`);
         const path = await upload(space, blob);
-        if (onStage) onStage(`Queued on ${space.name}. Generating the missing surface…`);
+        if (onStage) onStage(`Queued on ${space.name}. Generating the missing surface...`);
         const url = await call(space, path, prompt, seed);
-        if (onStage) onStage('Downloading the completed image…');
+        if (onStage) onStage('Downloading the completed image...');
         const out = await toDataUrl(url);
         return { dataUrl: out, model: space.name, seed, secs: (performance.now() - t0) / 1000, tried };
       } catch (e) {
